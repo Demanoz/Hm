@@ -15,7 +15,11 @@ inline void Sleep(int milliseconds)
 
 inline void Clear()
 {
+#ifdef _WIN32
+    std::system("cls");
+#else
     std::cout << "\033[2J\033[H" << std::flush;
+#endif
 }
 
 inline void Pause(bool afterCin = false)
